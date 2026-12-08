@@ -3,48 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Campus Navigation System</title>
+  <meta name="description" content="Plan the shortest or simplest walking route between campus locations.">
+  <title>Smart Campus Navigation</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header>
-    <h1>Smart Campus <span>Navigation System</span></h1>
-    <p>Find the optimal route across campus using BFS (fewest stops) or UCS (shortest distance).</p>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Campus wayfinding</p>
+      <h1>Smart Campus Navigation</h1>
+      <p class="lede">Choose a start point and a destination to get the best walking route, optimised for either total distance or number of road segments.</p>
+    </div>
   </header>
 
-  <!-- Navigation Bar (Controls) -->
-  <nav class="navbar controls">
-    <label>Start:
-      <select id="start"></select>
-    </label>
+  <main class="container layout">
+    <section class="panel" aria-labelledby="planner-title">
+      <h2 id="planner-title">Plan a route</h2>
 
-    <label>Destination:
-      <select id="end"></select>
-    </label>
+      <form id="planner" novalidate>
+        <div class="field">
+          <label for="start">From</label>
+          <select id="start"></select>
+        </div>
 
-    <label>Algorithm:
-      <select id="algo">
-        <option value="bfs">BFS (fewest stops)</option>
-        <option value="ucs" selected>UCS (shortest distance)</option>
-      </select>
-    </label>
+        <div class="field">
+          <label for="end">To</label>
+          <select id="end"></select>
+        </div>
 
-    <button id="findBtn" class="primary">&#9654; Find Route</button>
-    <button id="resetBtn" class="secondary">&#8635; Reset Campus</button>
-  </nav>
+        <fieldset class="field">
+          <legend>Route preference</legend>
+          <label class="choice">
+            <input type="radio" name="strategy" value="distance" checked>
+            <span><strong>Shortest distance</strong><small>Uniform-cost search</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="strategy" value="segments">
+            <span><strong>Fewest segments</strong><small>Breadth-first search, ties broken by distance</small></span>
+          </label>
+        </fieldset>
 
-  <!-- Campus map drawn as a clean box-by-box graph -->
-  <div class="map-container">
-    <svg id="map" viewBox="0 0 820 500"></svg>
-  </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Find route</button>
+          <button type="button" id="clear" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
 
-  <!-- Route Result displayed below the graph in separate well-designed div sections -->
-  <div id="result" class="result-container">
-    <div class="result-placeholder">
-      Select a start, destination, and algorithm, then click <b>Find Route</b>.
-    </div>
-  </div>
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="map-panel" aria-labelledby="map-title">
+      <h2 id="map-title" class="visually-hidden">Campus map</h2>
+      <p class="hint">Tip: select locations directly on the map. The first selection sets the start, the second sets the destination.</p>
+      <div class="map-scroll">
+        <svg id="map" viewBox="0 0 820 500" role="group" aria-label="Campus map"></svg>
+      </div>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
